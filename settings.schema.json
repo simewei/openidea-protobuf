@@ -1,0 +1,35 @@
+{
+  "properties": {
+    "importPaths": {
+      "type": "array",
+      "title": "Import paths",
+      "description": "Extra directories searched when resolving `import \"...\"` statements, relative to the project root (or absolute paths inside the project).",
+      "group": "Imports",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "autoDetectRoots": {
+      "type": "boolean",
+      "title": "Auto-detect proto roots",
+      "description": "Also check the project root, the current file's directory, and roots declared in buf.yaml when resolving imports.",
+      "group": "Imports",
+      "default": true
+    },
+    "allowWellKnownImports": {
+      "type": "boolean",
+      "title": "Recognize google/protobuf well-known types",
+      "description": "Treat standard google/protobuf/*.proto imports and types as known even when their source files are not present in the project.",
+      "group": "Diagnostics",
+      "default": true
+    },
+    "enableDiagnostics": {
+      "type": "boolean",
+      "title": "Enable diagnostics",
+      "description": "Report syntax errors, duplicate or reserved field numbers, unresolved imports, unresolved type references, and deprecated usages while editing.",
+      "group": "Diagnostics",
+      "default": true
+    }
+  }
+}

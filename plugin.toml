@@ -1,0 +1,33 @@
+id = "simewei.protobuf"
+name = "Protocol Buffers"
+version = "0.1.0"
+description = "Protocol Buffers (.proto) support for OpenIDEA: semantic highlighting, configurable import paths and navigation, cross-file go-to-definition and find usages, and real-time diagnostics without external LSP servers."
+authors = ["simewei"]
+homepage = "https://github.com/simewei/openidea-protobuf"
+license = "Apache-2.0"
+change-notes = "0.1.0 — Initial release: semantic highlighting, import path settings and navigation, scoped go-to-definition and find usages, and proto2/proto3/edition diagnostics."
+categories = ["languages", "linters"]
+icon = "icon.svg"
+icon-dark = "icon_dark.svg"
+engines.openidea = "^1.25"
+wasm = "dist/plugin.wasm"
+activation = ["on-language:proto"]
+
+[capabilities]
+required = ["project.read"]
+
+[[contributes.providers]]
+kinds = [
+    "semantic-tokens",
+    "diagnostics",
+    "definition",
+    "document-links",
+    "document-highlights",
+]
+languages = ["proto"]
+
+[[contributes.documentIndexers]]
+extensions = ["proto"]
+
+[contributes.settings]
+schema = "settings.schema.json"
